@@ -840,7 +840,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   const sizeZr=()=>{const f=reduce||innerWidth<700;zr.classList.toggle('flat',f);if(f){[zi,zimg,zl,zrr,zc].forEach(el=>el.removeAttribute('style'));zimg.style.objectPosition='45% 70%'}};sizeZr();addEventListener('resize',sizeZr);
   hooks.push((y,H)=>{if(zr.classList.contains('flat'))return;const r=zr.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
     const p=Math.max(0,Math.min(1,-r.top/(zr.offsetHeight-H))),e=p*p*(3-2*p);
-    const iy=29*(1-e),ix=36*(1-e);zi.style.clipPath='inset('+iy+'% '+ix+'% '+iy+'% '+ix+'% round '+(28*(1-e))+'px)';
+    const iy=29*(1-e),ix=36*(1-e);zi.style.clipPath='inset('+iy+'% '+ix+'% '+iy+'% '+ix+'% round 2px)';
     zimg.style.transform='scale('+(1.12-.12*e)+')';zl.style.transform='translateX('+(-e*60)+'vw)';zrr.style.transform='translateX('+(e*60)+'vw)';
     const c=Math.max(0,(p-.72)/.28);zc.style.opacity=c;zc.style.transform='translateY('+(1-c)*30+'px)'});
 
@@ -982,7 +982,7 @@ form button[type=submit],.cp{background:var(--ink)!important;color:var(--bg)!imp
 <style id="v8">
 /* v8 — kâğıt zemin: fotoğraf dışındaki her şey açık renk; fotoğraflı alanlar koyu "ada" olarak kalıyor */
 :root{color-scheme:light;--bg:#f3f0ea;--bg2:#ece8e0;--card:#e7e2d8;--card2:#ddd7cb;--ink:#1c1a17;--mute:#6b665d;--line:#1c1a171f;--acc:#8a5a2b;--acc2:#8a5a2b}
-.hero,.mn,.pj,.pjx,.lb,.zr,.ct,.wz,.pc2,.nav:not(.s){--bg:#0f0f0e;--bg2:#151514;--card:#1b1b19;--card2:#242421;--ink:#ecebe6;--mute:#8f8c85;--line:#ecebe61f;--acc:#9a6b3c;--acc2:#d6b88c;color-scheme:dark;color:var(--ink)}
+.hero,.mn,.pj,.pjx,.lb,.zc,.ct,.wz,.pc2,.nav:not(.s){--bg:#0f0f0e;--bg2:#151514;--card:#1b1b19;--card2:#242421;--ink:#ecebe6;--mute:#8f8c85;--line:#ecebe61f;--acc:#9a6b3c;--acc2:#d6b88c;color-scheme:dark;color:var(--ink)}
 body{background:var(--bg);color:var(--ink)}
 .nav{color:var(--ink)}.nav.s{background:#f3f0eaee!important;border-bottom:1px solid var(--line)}
 .nav a.l,.lng button{color:inherit!important}.nav:not(.s) .lng{background:#0f0f0e55}.nav.s .lng{background:transparent!important;border-color:var(--line)!important}
@@ -999,6 +999,8 @@ body{background:var(--bg);color:var(--ink)}
 .bat button.on small{color:#b9b6ae}
 .wz{border-color:#1c1a1733}
 footer{border-top:1px solid var(--line)}
+.logo i{color:inherit!important}
+.zt{color:var(--ink)!important}
 ::selection{background:#1c1a17;color:#f3f0ea}
 </style>
 <script src="wizard.js"></script>
