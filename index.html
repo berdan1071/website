@@ -269,7 +269,7 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 <style>
 #rota{padding-top:0}
 .rt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:44px;align-items:stretch}
-.mapbox{position:relative;border-radius:2px;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#2a1c12,#121211 70%);border:1px solid var(--line);aspect-ratio:1000/600}
+.mapbox{position:relative;border-radius:2px;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#1c1c1a,#121211 70%);border:1px solid var(--line);aspect-ratio:1000/600}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 .mapbox .gl line{stroke:#ecebe610;stroke-width:1}
 .mapbox .gl text{fill:#ecebe640;font:500 15px 'IBM Plex Sans',sans-serif}
@@ -344,7 +344,7 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 .hl p{margin:0;color:var(--mute);max-width:36ch}
 .hl .ar{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;transition:transform .6s var(--ez),background .4s}
 .hl .th{display:none}
-@media(hover:hover){.hl button:hover::before{transform:scaleY(1)}.hl button:hover h3{transform:translateX(18px);color:#0f0f0e}.hl button:hover p,.hl button:hover .n{color:#3a1a08}.hl button:hover .ar{transform:rotate(-45deg);background:#0f0f0e;color:#fff;border-color:#0f0f0e}}
+@media(hover:hover){.hl button:hover::before{transform:scaleY(1)}.hl button:hover h3{transform:translateX(18px);color:#0f0f0e}.hl button:hover p,.hl button:hover .n{color:#1c1c1a}.hl button:hover .ar{transform:rotate(-45deg);background:#0f0f0e;color:#fff;border-color:#0f0f0e}}
 @media(max-width:760px){.hl button{grid-template-columns:72px minmax(0,1fr) 44px}.hl p,.hl .n{display:none}.hl .th{display:block;width:72px;height:72px;border-radius:2px;object-fit:cover}}
 .fi{position:fixed;left:0;top:0;width:min(30vw,380px);aspect-ratio:3/4;z-index:65;pointer-events:none;border-radius:2px;overflow:hidden;opacity:0;scale:.6;transition:opacity .4s,scale .6s var(--ez);box-shadow:0 40px 80px #000b}
 .fi.on{opacity:1;scale:1}
@@ -434,7 +434,7 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 
 <style>
 .stk{margin-top:48px;display:grid;gap:5vh;padding-bottom:6vh}
-.sc{position:sticky;top:calc(100px + var(--i)*24px);height:min(70vh,600px);border-radius:2px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:linear-gradient(150deg,#2a1d13,#1b150f);border:1px solid var(--line);transform-origin:50% 0;will-change:transform;box-shadow:0 -20px 60px #0008}
+.sc{position:sticky;top:calc(100px + var(--i)*24px);height:min(70vh,600px);border-radius:2px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:linear-gradient(150deg,#1c1c1a,#161615);border:1px solid var(--line);transform-origin:50% 0;will-change:transform;box-shadow:0 -20px 60px #0008}
 .sc .tx{padding:clamp(24px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .sc .no{font:500 clamp(80px,10vw,150px)/.8 'IBM Plex Sans',sans-serif;font-stretch:100%;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
 .sc h3{font-size:clamp(32px,3.6vw,52px);margin-bottom:12px}
@@ -971,6 +971,12 @@ section h2 em,h2 em{font-style:italic;color:inherit!important;font-weight:400}
 *{box-shadow:none}
 .wz{box-shadow:none!important}
 ::selection{background:#d6b88c;color:#0f0f0e}
+.sc .no{font:400 13px/1 'IBM Plex Mono',monospace!important;color:var(--mute)!important;-webkit-text-stroke:0!important;letter-spacing:.06em}
+.sc .no::before{content:"Adım "}
+:lang(en) .sc .no::before{content:"Step "}:lang(ru) .sc .no::before{content:"Шаг "}
+.pc2 .go,.hl .ar,.acc summary i{border-radius:0!important;background:transparent!important;border:1px solid currentColor!important;color:var(--ink)}
+.acc details[open] summary i{background:var(--ink)!important;color:#0f0f0e}
+.sc{box-shadow:0 -1px 0 var(--line)!important}
 </style>
 <script src="wizard.js"></script>
 <script src="i18n.js"></script>
