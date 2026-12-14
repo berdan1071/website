@@ -231,10 +231,10 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 .zr{position:relative;height:260vh}
 .zp{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .zi{position:absolute;inset:0;clip-path:inset(29% 36% 29% 36% round 28px);will-change:clip-path}
-.zi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35);will-change:transform}
+.zi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
 .zi::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#110d0acc)}
-.zt{position:relative;z-index:2;font:900 clamp(64px,11vw,190px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.04em;white-space:nowrap;pointer-events:none;mix-blend-mode:difference;color:#f3e9d8;will-change:transform}
-.zw{position:relative;z-index:2;display:flex;gap:30vw;align-items:center}
+.zt{position:relative;z-index:2;font:900 clamp(40px,5.4vw,104px)/.9 Archivo,sans-serif;font-stretch:100%;letter-spacing:-.035em;white-space:nowrap;pointer-events:none;mix-blend-mode:difference;color:#f3e9d8;will-change:transform}
+.zw{position:relative;z-index:2;display:flex;gap:34vw;align-items:center}
 .zc{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:6vh;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;opacity:0}
 .zc h3{font-size:clamp(26px,3vw,42px);max-width:18ch}
 .zc span{background:var(--acc);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
@@ -242,9 +242,9 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 </style>
 <section class="zr" id="zr" aria-label="Detay">
   <div class="zp">
-    <div class="zi" id="zi"><img src="img/altigen-duvar.jpg" alt="Işıklı altıgen delikli duvar kaplama" style="object-position:50% 35%"></div>
+    <div class="zi" id="zi"><img src="img/zoom-ada-masa.jpg" alt="Ada tezgâh ve yemek alanı" style="object-position:45% 60%"></div>
     <div class="zw"><span class="zt" id="zl">Detay</span><span class="zt" id="zrr">her şey.</span></div>
-    <div class="zc" id="zc"><h3>Işıklı altıgen duvar, WC bloğu girişi</h3><span>Khan Shatyr · Astana</span></div>
+    <div class="zc" id="zc"><h3>Çıtalı ada tezgâh ve yemek alanı</h3><span>Rixos Hotel · KAEC</span></div>
   </div>
 </section>
 
@@ -800,7 +800,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   hooks.push((y,H)=>{if(zr.classList.contains('flat'))return;const r=zr.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
     const p=Math.max(0,Math.min(1,-r.top/(zr.offsetHeight-H))),e=p*p*(3-2*p);
     const iy=29*(1-e),ix=36*(1-e);zi.style.clipPath='inset('+iy+'% '+ix+'% '+iy+'% '+ix+'% round '+(28*(1-e))+'px)';
-    zimg.style.transform='scale('+(1.35-.35*e)+')';zl.style.transform='translateX('+(-e*60)+'vw)';zrr.style.transform='translateX('+(e*60)+'vw)';
+    zimg.style.transform='scale('+(1.12-.12*e)+')';zl.style.transform='translateX('+(-e*60)+'vw)';zrr.style.transform='translateX('+(e*60)+'vw)';
     const c=Math.max(0,(p-.72)/.28);zc.style.opacity=c;zc.style.transform='translateY('+(1-c)*30+'px)'});
 
   /* expertise hover list */
