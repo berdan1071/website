@@ -312,7 +312,8 @@ window.I18N_ROWS=[
 ["Sunta","Particleboard","ДСП"],
 ["1 kenar","1 edge","1 сторона"],
 ["4 kenar","4 edges","4 стороны"],
-["Kapak kanadı","Door leaf","Створка двери"]
+["Kapak kanadı","Door leaf","Створка двери"],
+["Ölçek","Scale","Масштаб"]
 ];
 /* Kalıp metinler: sayılar ve isimler değişiyor */
 window.I18N_PAT=[
@@ -323,11 +324,16 @@ window.I18N_PAT=[
 [/^Teşekkürler (.+), mesajın bana ulaştı\. En kısa sürede dönüş yapacağım\.$/,m=>['Thanks '+m[1]+', your message reached me. I\'ll get back to you soon.','Спасибо, '+m[1]+'! Сообщение получено, скоро отвечу.']],
 [/^Mesajın e-posta uygulamanda açılıyor\. Açılmazsa doğrudan (.+) adresine yazabilirsin\.$/,m=>['Your email app is opening. If it doesn\'t, write directly to '+m[1]+'.','Открывается почтовое приложение. Если нет — напишите на '+m[1]+'.']]
 ];
-window.I18N_STM={
+window.I18N_STM_OLD={
 tr:"Atölyeden sahaya, her detay kontrolde. Kavisli bir bankonun çelik iskeletinden son kaplamasına kadar ekibi, malzemeyi ve zamanı aynı tabloda yönetiyorum.",
 en:"From workshop to site, every detail under control. From the steel frame of a curved counter to its final veneer, I run the team, the materials and the schedule on one sheet.",
 ru:"От цеха до объекта — каждая деталь под контролем. От стального каркаса изогнутой стойки до финишной облицовки я веду команду, материалы и сроки в одной таблице."};
-window.I18N_HL={tr:['detay','kontrolde.','iskeletinden','kaplamasına'],en:['detail','control.','frame','veneer,'],ru:['деталь','контролем.','каркаса','облицовки']};
+window.I18N_HL_OLD={tr:['detay','kontrolde.','iskeletinden','kaplamasına'],en:['detail','control.','frame','veneer,'],ru:['деталь','контролем.','каркаса','облицовки']};
+window.I18N_STM={
+tr:"Çizimden montaja kadar mobilya ve iç mekân işlerini sahada koordine ediyorum. Son iki proje: Astana'da Han Çadırı ve Suudi Arabistan'da Rixos Hotel KAEC.",
+en:"I coordinate furniture and interior fit-out work on site, from shop drawings to installation. Most recent projects: Khan Shatyr in Astana and Rixos Hotel KAEC in Saudi Arabia.",
+ru:"Координирую мебельные и интерьерные fit-out работы на объекте — от рабочих чертежей до монтажа. Последние проекты: «Хан Шатыр» в Астане и Rixos Hotel KAEC в Саудовской Аравии."};
+window.I18N_HL={tr:['Han','Çadırı','Rixos','Hotel','KAEC.'],en:['Khan','Shatyr','Rixos','Hotel','KAEC'],ru:['«Хан','Шатыр»','Rixos','Hotel','KAEC']};
 window.I18N_META={
 tr:{title:"Berdan Atlı — Portfolyo",cv:"Berdan-Atli-CV.pdf"},
 en:{title:"Berdan Atlı — Portfolio",cv:"Berdan-Atli-CV-EN.pdf"},
