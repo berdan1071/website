@@ -1,5 +1,16 @@
 /* Berdan Atlı portfolyo — çeviriler (TR → EN / RU). Yeni metin eklerken bu listeye [Türkçe, English, Русский] satırı ekle. */
 window.I18N_ROWS=[
+["Çalıştığım yerler","Where I've worked","Где я работал"],
+["Bir şehre tıkla, o projeyi aç","Click a city to open its project","Нажмите на город, чтобы открыть проект"],
+["Harita","Map","Карта"],
+["Türkiye","Türkiye","Турция"],
+["Kazakistan","Kazakhstan","Казахстан"],
+["Suudi Arabistan","Saudi Arabia","Саудовская Аравия"],
+["KAEC, Suudi Arabistan","KAEC, Saudi Arabia","KAEC, Саудовская Аравия"],
+["Gazi Üniversitesi · şu an buradayım","Gazi University · based here now","Университет Гази · сейчас здесь"],
+["Ankara, Astana ve Kral Abdullah Ekonomik Şehri arasındaki rota haritası","Route map between Ankara, Astana and King Abdullah Economic City","Карта маршрутов между Анкарой, Астаной и Экономическим городом короля Абдаллы"],
+["Ankara","Ankara","Анкара"],
+["Astana","Astana","Астана"],
 ["Projeler","Projects","Проекты"],
 ["İşler","Work","Работы"],
 ["Uzmanlık","Expertise","Экспертиза"],

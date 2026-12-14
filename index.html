@@ -266,6 +266,38 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 .zc span{background:var(--acc);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .zr.flat{height:auto}.zr.flat .zp{position:relative;height:auto;padding:60px max(4vw,16px);display:block}.zr.flat .zi{position:relative;inset:auto;display:block;width:100%;clip-path:none;height:62vh;border-radius:24px;overflow:hidden}.zr.flat .zi img{transform:none}.zr.flat .zw{display:none}.zr.flat .zc{position:relative;opacity:1;left:0;right:0;bottom:0;margin-top:20px}
 </style>
+<style>
+#rota{padding-top:0}
+.rt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:44px;align-items:stretch}
+.mapbox{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 30% 40%,#2a1c12,#140f0b 70%);border:1px solid var(--line);aspect-ratio:1000/600}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .gl line{stroke:#f3e9d810;stroke-width:1}
+.mapbox .gl text{fill:#f3e9d840;font:500 15px Inter,sans-serif}
+.arc{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:6 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.city{cursor:pointer}.city .pulse{fill:var(--acc);opacity:.25;transform-box:fill-box;transform-origin:center;animation:pl 2.2s ease-out infinite}
+@keyframes pl{from{transform:scale(.4);opacity:.5}to{transform:scale(2.2);opacity:0}}
+.city .dot{fill:var(--acc);stroke:#fff;stroke-width:3}
+.city.home .dot{fill:#f3e9d8;stroke:var(--acc)}
+.city text{fill:#f3e9d8;font:700 28px Inter,sans-serif}.city text.s{fill:#a8987f;font:500 18px Inter,sans-serif}
+.city:hover .dot,.city:focus .dot{r:13}
+.km{fill:var(--acc2);font:700 19px Inter,sans-serif}
+.rl{display:grid;gap:12px;align-content:start}
+.rl button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;color:var(--ink);font:inherit;transition:border-color .3s,transform .3s}
+.rl button:hover{border-color:var(--acc);transform:translateX(4px)}
+.rl img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.rl b{display:block;font:800 19px Archivo,sans-serif;font-stretch:110%}.rl small{color:var(--mute);font-size:13.5px}
+.rl i{font-style:normal;color:var(--acc2);font-weight:600;font-size:13px;white-space:nowrap}
+@media(max-width:900px){.rt{grid-template-columns:1fr}.mapbox{aspect-ratio:1000/650}}
+</style>
+<section class="band" id="rota"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2 class="ln rv"><span>Çalıştığım yerler</span></h2><span class="lab rv">Bir şehre tıkla, o projeyi aç</span></div>
+  <div class="rt">
+    <div class="mapbox rv" role="img" aria-label="Ankara, Astana ve Kral Abdullah Ekonomik Şehri arasındaki rota haritası"><svg viewBox="0 0 1000 600" id="mapsvg"></svg></div>
+    <div class="rl rv" id="rl"></div>
+  </div>
+</div></section>
+
 <section class="zr" id="zr" aria-label="Detay">
   <div class="zp">
     <div class="zi" id="zi"><img src="img/zoom-ada-masa.jpg" alt="Ada tezgâh ve yemek alanı" style="object-position:45% 100%"></div>
@@ -854,7 +886,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   hooks.push((y,H)=>{if(innerWidth<820||reduce)return;scs.forEach((c,i)=>{const nx=scs[i+1];if(!nx)return;const d=Math.max(0,Math.min(1,1-(nx.getBoundingClientRect().top-c.getBoundingClientRect().top)/(H*.75)));c.style.transform='scale('+(1-d*.07)+')';c.style.filter='brightness('+(1-d*.45)+')'})});
 
   /* full-screen menu */
-  const MN=[['Projeler','#projeler','kaec-ada-teslim'],['İşler','#isler','oturma-teslim'],['Uzmanlık','#alanlar','altigen-duvar'],['Sahadan','#saha','banko-montaj'],['Süreç','#surec','cita-kaplama-montaj'],['Araçlarım','#arac','tavan-kavis-montaj'],['Deneyim','#deneyim','lobi-duvar'],['İletişim','#iletisim','tavan-kavis-teslim']];
+  const MN=[['Projeler','#projeler','kaec-ada-teslim'],['Harita','#rota','hero-ada-masa'],['İşler','#isler','oturma-teslim'],['Uzmanlık','#alanlar','altigen-duvar'],['Sahadan','#saha','banko-montaj'],['Süreç','#surec','cita-kaplama-montaj'],['Araçlarım','#arac','tavan-kavis-montaj'],['Deneyim','#deneyim','lobi-duvar'],['İletişim','#iletisim','tavan-kavis-teslim']];
   $('mnl').innerHTML=MN.map((m,i)=>'<li><a href="'+m[1]+'" style="--i:'+i+'" data-i="'+i+'"><small>0'+(i+1)+'</small>'+m[0]+'</a></li>').join('');
   $('mnp').innerHTML=MN.map((m,i)=>'<img src="img/'+m[2]+'.jpg" alt=""'+(i?'':' class="on"')+' loading="lazy">').join('');
   const mn=$('mn'),mb=$('mb'),mps=[...$('mnp').children];
@@ -888,10 +920,30 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
     pj.querySelector('.pjg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)window.__openList(ph,+b.dataset.j)});
     pj.querySelector('.pjn').addEventListener('click',e=>{pj.scrollTo({top:0});openPj(+e.currentTarget.dataset.n)});
     if(!pj.classList.contains('open')){pjLast=document.activeElement;pj.classList.add('open');pjx.classList.add('on');document.body.style.overflow='hidden';sm=false;closeMenu&&closeMenu();pjx.focus()}};
+  window.__openPj=openPj;
   const closePj=()=>{if(!pj.classList.contains('open'))return;pj.classList.remove('open');pjx.classList.remove('on');document.body.style.overflow='';pjLast&&pjLast.focus()};
   $('pg2').addEventListener('click',e=>{const b=e.target.closest('.pc2');if(b)openPj(+b.dataset.i)});
   pjx.addEventListener('click',closePj);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('.lb.open'))closePj()});
+
+  /* route map */
+  {
+    const P=(lat,lon)=>[(lon-25)/55*1000,(57-lat)/44*600];
+    const C=[{k:'home',n:'Ankara',s:'Türkiye',lat:39.93,lon:32.86},{k:'ks',n:'Astana',s:'Kazakistan',lat:51.17,lon:71.45,km:3209,p:0,t:'Han Çadırı',img:'oturma-teslim',yr:'2026'},{k:'kaec',n:'KAEC',s:'Suudi Arabistan',lat:22.45,lon:39.13,km:2032,p:1,t:'Rixos Hotel KAEC',img:'kaec-ada-teslim',yr:'2025'}];
+    const svg=$('mapsvg');let h='<g class="gl">';
+    for(let lon=30;lon<=80;lon+=10){const x=P(0,lon)[0];h+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="600"/><text x="'+(x+4)+'" y="592">'+lon+'°E</text>'}
+    for(let lat=20;lat<=55;lat+=5){const y=P(lat,0)[1];h+='<line x1="0" y1="'+y+'" x2="1000" y2="'+y+'"/><text x="6" y="'+(y-4)+'">'+lat+'°N</text>'}
+    h+='</g><rect width="1000" height="600" fill="url(#dg)"/>';h='<defs><pattern id="dg" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#f3e9d812"/></pattern></defs>'+h;const [ax,ay]=P(C[0].lat,C[0].lon);
+    C.slice(1).forEach(c=>{const [x,y]=P(c.lat,c.lon),mx=(ax+x)/2,my=(ay+y)/2-Math.hypot(x-ax,y-ay)*.28;h+='<path class="arc" d="M'+ax+' '+ay+' Q'+mx+' '+my+' '+x+' '+y+'"/><text class="km" x="'+((ax+2*mx+x)/4+(c.k==='kaec'?-14:0))+'" y="'+((ay+2*my+y)/4+(c.k==='kaec'?0:-14))+'" text-anchor="'+(c.k==='kaec'?'end':'middle')+'">≈ '+c.km.toLocaleString('tr-TR')+' km</text>'});
+    C.forEach(c=>{const [x,y]=P(c.lat,c.lon),right=c.k!=='ks';h+='<g class="city'+(c.k==='home'?' home':'')+'" tabindex="0" role="button" data-k="'+c.k+'" aria-label="'+c.n+'"><circle class="pulse" cx="'+x+'" cy="'+y+'" r="14"/><circle class="dot" cx="'+x+'" cy="'+y+'" r="10"/><text x="'+(right?x+20:x-20)+'" y="'+(y-6)+'" text-anchor="'+(right?'start':'end')+'">'+c.n+'</text><text class="s" x="'+(right?x+20:x-20)+'" y="'+(y+18)+'" text-anchor="'+(right?'start':'end')+'">'+c.s+'</text></g>'});
+    svg.innerHTML=h;
+    $('rl').innerHTML=C.slice(1).map(c=>'<button type="button" data-k="'+c.k+'"><img src="img/'+c.img+'.jpg" alt="" loading="lazy"><span><b>'+c.t+'</b><small>'+c.n+', '+c.s+' · '+c.yr+'</small></span><i>→</i></button>').join('')+'<button type="button" data-k="home"><img src="img/hero-oturma.jpg" alt="" loading="lazy" style="filter:grayscale(1) brightness(.7)"><span><b>Ankara</b><small>Gazi Üniversitesi · şu an buradayım</small></span><i>→</i></button>';
+    const go=k=>{const c=C.find(x=>x.k===k);if(!c)return;if(c.k==='home')goTo('#iletisim');else window.__openPj&&window.__openPj(c.p)};
+    svg.addEventListener('click',e=>{const g=e.target.closest('.city');if(g)go(g.dataset.k)});
+    svg.addEventListener('keydown',e=>{const g=e.target.closest('.city');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.k)}});
+    $('rl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)});
+    document.querySelectorAll('#rota .rv').forEach(el=>io.observe(el));
+  }
 
   /* contact */
   $('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('mail').textContent);e.target.textContent='Kopyalandı'}catch{e.target.textContent='Kopyalanamadı'}setTimeout(()=>e.target.textContent='Kopyala',1600)});
