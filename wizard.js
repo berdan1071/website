@@ -7,9 +7,9 @@ const T=18,BK=8,GAP=3,SHEET={w:2800,h:2100},TRIM=10,KERF=4;
 const MATS={
   oak:{n:'Meşe',c:'#c99b66',c2:'#9c6a38',grain:1,r:.62},
   walnut:{n:'Ceviz',c:'#7a4d2e',c2:'#3f2414',grain:1,r:.55},
-  white:{n:'Beyaz lake',c:'#eeeae2',grain:0,r:.32},
+  white:{n:'Beyaz lake',c:'#e6e1d6',grain:0,r:.32},
   anth:{n:'Antrasit',c:'#3b3e43',grain:0,r:.4},
-  sage:{n:'Adaçayı yeşili',c:'#a7b9a2',grain:0,r:.36}};
+  sage:{n:'Adaçayı yeşili',c:'#86a080',grain:0,r:.36}};
 const PRESETS={
   gardrop:{n:'Gardırop',w:1200,h:2200,d:600,cols:2,sh:3,dr:2,doors:'auto',plinth:100,handle:'bar',body:'white',front:'oak'},
   mutfak:{n:'Mutfak alt',w:800,h:820,d:560,cols:1,sh:1,dr:0,doors:'auto',plinth:100,handle:'gola',body:'white',front:'sage'},
@@ -135,10 +135,10 @@ function init3D(){
   let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false});}catch(e){return null}
   if(!renderer.getContext())return null;
   renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
   vp.prepend(renderer.domElement);
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.05,50);
-  scene.add(new THREE.HemisphereLight(0xfff1dd,0x2a1d12,.85));
+  scene.add(new THREE.HemisphereLight(0xfff1dd,0x2a1d12,.6));
   const key=new THREE.DirectionalLight(0xffe6c8,1.6);key.position.set(2.2,3.4,2.6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
   Object.assign(key.shadow.camera,{left:-2.2,right:2.2,top:3,bottom:-1,near:.5,far:10});key.shadow.bias=-.0004;key.shadow.radius=4;scene.add(key);
   const rim=new THREE.DirectionalLight(0x9fb4ff,.45);rim.position.set(-3,2,-2);scene.add(rim);
@@ -199,7 +199,7 @@ function init3D(){
   }
   // camera orbit
   const C={th:-.62,ph:1.22,r:4,tr:4,tx:0,ty:1,auto:!reduce,last:0};
-  const fit=()=>{const m=Math.max(S.w,S.h*1.1,S.d)/1000;C.tr=Math.max(1.4,m*2.35);C.ty=S.h/2000};
+  const fit=()=>{const a=cam.aspect||1.4,hz=Math.max(S.w,S.d)/1000;C.tr=Math.max(1.7,S.h/1000*2.9,hz*3.1/Math.min(a,1.6));C.ty=S.h/2000};
   let drag=null;const cvs=renderer.domElement;cvs.style.touchAction='pan-y';
   cvs.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,th:C.th,ph:C.ph,id:e.pointerId};cvs.setPointerCapture(e.pointerId);C.auto=false;vp.classList.add('drag')});
   cvs.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;C.th=drag.th-(e.clientX-drag.x)*.008;C.ph=Math.max(.35,Math.min(1.52,drag.ph-(e.clientY-drag.y)*.006))});
@@ -208,7 +208,7 @@ function init3D(){
   const zoom=f=>{C.tr=Math.max(.8,Math.min(9,C.tr*f))};$('wzzi').onclick=()=>zoom(.85);$('wzzo').onclick=()=>zoom(1.18);
   $('wzreset').onclick=()=>{C.th=-.62;C.ph=1.22;fit();C.auto=!reduce};
   // resize
-  const size=()=>{const w=vp.clientWidth,h=vp.clientHeight;renderer.setSize(w,h,false);renderer.domElement.style.width=w+'px';renderer.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const size=()=>{const w=vp.clientWidth,h=vp.clientHeight;renderer.setSize(w,h,false);renderer.domElement.style.width=w+'px';renderer.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix();fit()};
   new ResizeObserver(size).observe(vp);size();
   let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(vp);
   const tmp=new THREE.Vector3();
