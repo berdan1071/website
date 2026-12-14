@@ -231,9 +231,11 @@ function update(rebuild){syncUI();const parts=model();results(parts);if(three)th
 $('wzopen').addEventListener('click',e=>{V.openT=V.openT?0:1;e.currentTarget.setAttribute('aria-pressed',!!V.openT)});
 $('wzex').addEventListener('click',e=>{V.exT=V.exT?0:1;e.currentTarget.setAttribute('aria-pressed',!!V.exT)});
 $('wzdims').addEventListener('click',e=>{V.dims=!V.dims;e.currentTarget.setAttribute('aria-pressed',V.dims)});
-const start=()=>{try{three=init3D()}catch(err){console.warn('3D başlatılamadı',err);three=null}
+let started=false;const start=()=>{if(started)return;started=true;try{three=init3D()}catch(err){console.warn('3D başlatılamadı',err);three=null}
   if(!three){root.classList.add('no3d')}update(true);
   if(three&&!reduce)setTimeout(()=>{V.openT=1;$('wzopen').setAttribute('aria-pressed','true');setTimeout(()=>{V.openT=0;$('wzopen').setAttribute('aria-pressed','false')},2200)},1200);};
 new MutationObserver(()=>update(false)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-if(window.THREE)start();else{let n=0;const w=setInterval(()=>{if(window.THREE||++n>40){clearInterval(w);start()}},150)}
+const CDN=['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js','https://unpkg.com/three@0.147.0/build/three.min.js'];
+const load=i=>{if(window.THREE||i>=CDN.length){start();return}const sc=document.createElement('script');sc.src=CDN[i];sc.onload=()=>start();sc.onerror=()=>load(i+1);document.head.appendChild(sc)};
+load(0);
 })();
