@@ -40,7 +40,7 @@ window.I18N_ROWS=[
 ["Çalıştığım ülke","Countries worked in","Страны работы"],
 ["Tek projede bölge","Zones on one project","Зон в одном проекте"],
 ["Çalışma dili","Working languages","Рабочих языка"],
-["Yanıtlanan punch list maddesi","Punch list items answered","Пунктов punch list закрыто"],
+["Yanıtlanan punch list maddesi","Punch list items answered","Ответов по пунктам punch list"],
 ["Bir projeye tıkla, detay sayfasını aç","Click a project to open its page","Нажмите на проект, чтобы открыть его страницу"],
 ["Astana, Kazakistan","Astana, Kazakhstan","Астана, Казахстан"],
 ["Kral Abdullah Ekonomik Şehri, Suudi Arabistan","King Abdullah Economic City, Saudi Arabia","Экономический город короля Абдаллы, Саудовская Аравия"],
