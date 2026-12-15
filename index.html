@@ -456,6 +456,16 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 
 <style>
 #arac{background:var(--bg2)}
+.tl{position:fixed;top:0;right:0;bottom:0;width:min(1280px,100%);z-index:112;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .7s var(--ez),visibility 0s .7s;border-left:1px solid var(--line)}
+.tl.open{transform:none;visibility:visible;transition:transform .7s var(--ez)}
+.tlb{position:fixed;inset:0;z-index:111;background:#1c1a1766;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.tlb.open{opacity:1;visibility:visible;transition:opacity .5s}
+.tlh{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,3vw,40px);background:var(--bg2);border-bottom:1px solid var(--line)}
+.tlx{min-height:42px;padding:0 18px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.tlx:hover{background:var(--ink);color:var(--bg)}
+.tlw{padding:clamp(28px,4vw,56px) clamp(16px,3vw,40px) clamp(40px,5vw,72px)}
+@media(min-width:861px){.tl .wz-main{grid-template-columns:280px minmax(0,1fr)}}
+.tl .wz-vp{height:min(600px,62vh)}
 .ar-hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .ar-hd p{color:#b9b6ae;font-size:18px;max-width:52ch;margin:0}
 .wz{background:linear-gradient(180deg,#242421,#121211);border:1px solid var(--line);border-radius:2px;box-shadow:0 50px 120px #000b,inset 0 1px 0 #ffffff14;overflow:hidden}
@@ -523,7 +533,10 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 @media(max-width:860px){.ar-hd{grid-template-columns:1fr}.wz-main{grid-template-columns:1fr}.wz-ctl{border-right:0;border-top:1px solid var(--line);max-height:none;order:2;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.wz-vp{height:420px}.wz-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.wz-sum div:last-child{grid-column:1/-1}}
 @media(max-width:560px){.wz-ctl{grid-template-columns:1fr}.wz-vp{height:360px}.wz-hint{display:none}.wz-tb{top:10px}.wz-bar b{display:none}.wz td:nth-child(1),.wz th:nth-child(1),.wz td:nth-child(3),.wz th:nth-child(3),.wz td:nth-child(6),.wz th:nth-child(6),.wz td:nth-child(7),.wz th:nth-child(7){display:none}}
 </style>
-<section class="band" id="arac"><div class="wrap">
+<div class="tlb" id="tlb" aria-hidden="true"></div>
+<aside class="tl" id="arac" role="dialog" aria-modal="true" aria-label="Dolap Sihirbazı" aria-hidden="true">
+  <header class="tlh"><span class="lab">Araç · Dolap Sihirbazı</span><button type="button" class="tlx" id="tlx">Kapat ✕</button></header>
+  <div class="tlw">
   <div class="ar-hd"><div class="rv"><span class="lab">Kişisel proje · SketchUp eklentisi</span><h2 class="ln" style="margin:10px 0 18px"><span>Kendi aracımı</span></h2><h2 class="ln" style="margin:-10px 0 0;color:var(--acc)"><span>yazıyorum.</span></h2></div>
   <p class="rv">Ticari dolap yazılımları pahalı olduğu için SketchUp içinde çalışan kendi tasarım ve kesim eklentimi geliştiriyorum. Aşağıdaki Dolap Sihirbazı bunun web sürümü: 18 mm gerçek panellerle dolabı tasarla, kapakları aç, parçalara ayır; kesim listesi ve plaka yerleşimi anında hesaplansın.</p></div>
   <div class="wz rv in" id="wz" aria-label="3D dolap konfigüratörü demosu">
@@ -545,7 +558,8 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
       <div class="wz-pane" id="wzp2" hidden><div id="wzn"></div><p class="wz-nn">Plaka 2800 × 2100 mm · testere payı 4 mm · kenar traşı 10 mm · ahşap desenli parçalar desen yönünde yerleşir.</p></div>
     </div>
   </div>
-</div></section>
+</div>
+</aside>
 
 <style>
 #deneyim{background:var(--bg2)}
@@ -765,10 +779,21 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   /* smooth scroll */
   const hooks=[];const de=document.documentElement;
   let sm=false,tgt=scrollY,cy=scrollY;const smooth=fine&&!reduce;
-  const isOpen=()=>document.querySelector('.lb.open,.mn.open,.pj.open');
+  const isOpen=()=>document.querySelector('.lb.open,.mn.open,.pj.open,.tl.open');
   if(smooth)addEventListener('wheel',e=>{if(e.ctrlKey||e.altKey||isOpen()||e.target.closest('.wz-tw,.wz-ctl,textarea'))return;e.preventDefault();if(!sm){tgt=cy=scrollY}tgt=Math.max(0,Math.min(de.scrollHeight-innerHeight,tgt+e.deltaY*(e.deltaMode===1?40:1)));sm=true},{passive:false});
   const goTo=sel=>{const el=document.querySelector(sel);if(!el)return;const y=sel==='#top'?0:el.getBoundingClientRect().top+scrollY-(sel==='#iletisim'?0:70);if(smooth){if(!sm){cy=scrollY}tgt=Math.max(0,Math.min(de.scrollHeight-innerHeight,y));sm=true}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();closeMenu&&closeMenu();setTimeout(()=>goTo(h),a.closest('.mn')?350:0)});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();closeMenu&&closeMenu();if(h==='#arac'){setTimeout(openTool,a.closest('.mn')?250:0);return}setTimeout(()=>goTo(h),a.closest('.mn')?350:0)});
+  /* tool drawer (Dolap Sihirbazı) — loaded only when opened */
+  const tl=document.getElementById('arac'),tlb=document.getElementById('tlb');let tlLoaded=false,tlBack=null;
+  function openTool(){tlBack=document.activeElement;tl.classList.add('open');tlb.classList.add('open');tl.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
+    tl.querySelectorAll('.rv,.ln,.clip').forEach(x=>x.classList.add('in'));
+    if(!tlLoaded){tlLoaded=true;const sc=document.createElement('script');sc.src='wizard.js';document.body.appendChild(sc)}
+    if(location.hash!=='#arac')history.replaceState(null,'','#arac');setTimeout(()=>document.getElementById('tlx').focus({preventScroll:true}),400)}
+  function closeTool(){if(!tl.classList.contains('open'))return;tl.classList.remove('open');tlb.classList.remove('open');tl.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';
+    if(location.hash==='#arac')history.replaceState(null,'',location.pathname+location.search);tlBack&&tlBack.focus&&tlBack.focus({preventScroll:true})}
+  document.getElementById('tlx').addEventListener('click',closeTool);tlb.addEventListener('click',closeTool);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&tl.classList.contains('open')&&!document.querySelector('.lb.open'))closeTool()});
+  if(location.hash==='#arac')setTimeout(openTool,300);
   let closeMenu=null;
 
   /* scroll engine */
@@ -861,7 +886,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   hooks.push((y,H)=>{if(innerWidth<820||reduce)return;scs.forEach((c,i)=>{const nx=scs[i+1];if(!nx)return;const d=Math.max(0,Math.min(1,1-(nx.getBoundingClientRect().top-c.getBoundingClientRect().top)/(H*.75)));c.style.transform='scale('+(1-d*.07)+')';c.style.filter='brightness('+(1-d*.45)+')'})});
 
   /* full-screen menu */
-  const MN=[['Projeler','#projeler','kaec-ada-teslim'],['Harita','#rota','hero-ada-masa'],['İşler','#isler','oturma-teslim'],['Uzmanlık','#alanlar','altigen-duvar'],['Sahadan','#saha','banko-montaj'],['Süreç','#surec','cita-kaplama-montaj'],['Araçlarım','#arac','tavan-kavis-montaj'],['Deneyim','#deneyim','lobi-duvar'],['İletişim','#iletisim','tavan-kavis-teslim']];
+  const MN=[['Projeler','#projeler','kaec-ada-teslim'],['Harita','#rota','hero-ada-masa'],['İşler','#isler','oturma-teslim'],['Uzmanlık','#alanlar','altigen-duvar'],['Sahadan','#saha','banko-montaj'],['Süreç','#surec','cita-kaplama-montaj'],['Dolap Sihirbazı','#arac','tavan-kavis-montaj'],['Deneyim','#deneyim','lobi-duvar'],['İletişim','#iletisim','tavan-kavis-teslim']];
   $('mnl').innerHTML=MN.map((m,i)=>'<li><a href="'+m[1]+'" style="--i:'+i+'" data-i="'+i+'"><small>0'+(i+1)+'</small>'+m[0]+'</a></li>').join('');
   $('mnp').innerHTML=MN.map((m,i)=>'<img src="img/'+m[2]+'.jpg" alt=""'+(i?'':' class="on"')+' loading="lazy">').join('');
   const mn=$('mn'),mb=$('mb'),mps=[...$('mnp').children];
@@ -1004,7 +1029,6 @@ footer{border-top:1px solid var(--line)}
 .acc details[open] summary i{transform:none!important}
 ::selection{background:#1c1a17;color:#f3f0ea}
 </style>
-<script src="wizard.js"></script>
 <script src="i18n.js"></script>
 </body>
 </html>

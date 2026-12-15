@@ -313,7 +313,8 @@ window.I18N_ROWS=[
 ["1 kenar","1 edge","1 сторона"],
 ["4 kenar","4 edges","4 стороны"],
 ["Kapak kanadı","Door leaf","Створка двери"],
-["Ölçek","Scale","Масштаб"]
+["Ölçek","Scale","Масштаб"],
+["Araç","Tool","Инструмент"]
 ];
 /* Kalıp metinler: sayılar ve isimler değişiyor */
 window.I18N_PAT=[
