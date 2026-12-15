@@ -314,7 +314,13 @@ window.I18N_ROWS=[
 ["4 kenar","4 edges","4 стороны"],
 ["Kapak kanadı","Door leaf","Створка двери"],
 ["Ölçek","Scale","Масштаб"],
-["Araç","Tool","Инструмент"]
+["Araç","Tool","Инструмент"],
+["Askı","Rail","Штанга"],["Askı borusu","Hanging rail","Штанга"],["Donanım","Hardware","Фурнитура"],
+["Gizli menteşe 35 mm (110°)","Concealed hinge 35 mm (110°)","Скрытая петля 35 мм (110°)"],["Tam açılım çekmece rayı","Full-extension drawer runner","Направляющие полного выдвижения"],
+["Çubuk kulp","Bar handle","Ручка-скоба"],["Düğme kulp","Knob","Ручка-кнопка"],["Gola profil","Gola profile","Профиль Gola"],
+["Askı borusu Ø25","Hanging rail Ø25","Штанга Ø25"],["Askı rozeti","Rail bracket","Держатель штанги"],["Raf pimi","Shelf pin","Полкодержатель"],
+["Ayarlı baza ayağı","Adjustable plinth leg","Регулируемая опора"],["Minifix bağlantı (tahmini)","Minifix connector (est.)","Эксцентрик minifix (оценка)"],
+["Miktar","Quantity","Количество"],["adet","pcs","шт."],["çift","pairs","пар"]
 ];
 /* Kalıp metinler: sayılar ve isimler değişiyor */
 window.I18N_PAT=[
