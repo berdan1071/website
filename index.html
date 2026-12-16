@@ -371,7 +371,7 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 .bat{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}.bat button{min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font:500 15px 'IBM Plex Sans',sans-serif}.bat button.on{background:var(--ink);color:var(--bg)}.bat small{color:var(--mute);margin-left:6px}.bat button.on small{color:#5e5b55}
 .flt2{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 24px}.flt2 button{min-height:42px;padding:0 16px;border-radius:2px;border:1px solid #9a6b3c55;background:transparent;color:var(--ink);font:500 15px 'IBM Plex Sans',sans-serif}.flt2 button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
-<section class="band" style="padding-bottom:0"><div class="wrap">
+<section class="band" id="oncesonra" style="padding-bottom:0"><div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2 class="ln rv"><span>Önce ve sonra</span></h2><span class="lab rv">Bir iş seç, çizgiyi sürükle, montajla teslimi karşılaştır</span></div>
   <div class="bat rv" id="bat"></div>
   <div class="ba clip" id="ba"><img id="bab" src="img/oturma-iskelet.jpg" alt="Önce" style="object-position:50% 70%"><img class="af" id="baa" src="img/oturma-teslim.jpg" alt="Sonra" style="object-position:50% 60%"><span class="tg l" id="bal">İskelet</span><span class="tg r" id="bar2">Teslim</span><div class="hd"><b>⇆</b></div><input type="range" min="0" max="100" value="50" id="bar" aria-label="Karşılaştırma çizgisi"></div>
@@ -887,12 +887,34 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   hooks.push((y,H)=>{if(innerWidth<820||reduce)return;scs.forEach((c,i)=>{const nx=scs[i+1];if(!nx)return;const d=Math.max(0,Math.min(1,1-(nx.getBoundingClientRect().top-c.getBoundingClientRect().top)/(H*.75)));c.style.transform='scale('+(1-d*.07)+')';c.style.filter='brightness('+(1-d*.45)+')'})});
 
   /* full-screen menu */
-  const MN=[['Projeler','#projeler','kaec-ada-teslim'],['Harita','#rota','hero-ada-masa'],['İşler','#isler','oturma-teslim'],['Uzmanlık','#alanlar','altigen-duvar'],['Sahadan','#saha','banko-montaj'],['Süreç','#surec','cita-kaplama-montaj'],['Dolap Sihirbazı','#arac','tavan-kavis-montaj'],['Deneyim','#deneyim','lobi-duvar'],['İletişim','#iletisim','tavan-kavis-teslim']];
-  $('mnl').innerHTML=MN.map((m,i)=>'<li><a href="'+m[1]+'" style="--i:'+i+'" data-i="'+i+'"><small>0'+(i+1)+'</small>'+m[0]+'</a></li>').join('');
-  $('mnp').innerHTML=MN.map((m,i)=>'<img src="img/'+m[2]+'.jpg" alt=""'+(i?'':' class="on"')+' loading="lazy">').join('');
-  const mn=$('mn'),mb=$('mb'),mps=[...$('mnp').children];
+  const MN=[['Projeler','#projeler'],['Harita','#rota'],['İşler','#isler'],['Uzmanlık','#alanlar'],['Önce ve sonra','#oncesonra'],['Sahadan','#saha'],['Süreç','#surec'],['Dolap Sihirbazı','#arac'],['Deneyim','#deneyim'],['İletişim','#iletisim']];
+  $('mnl').innerHTML=MN.map((m,i)=>'<li><a href="'+m[1]+'" style="--i:'+i+'" data-i="'+i+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+m[0]+'</a></li>').join('');
+  /* each menu item previews its own section, built from the same data the section uses */
+  let mnBuilt=false;
+  const im=(f,c)=>'<img src="img/'+f+'.jpg" alt="" loading="lazy"'+(c?' class="'+c+'"':'')+'>';
+  function buildPreviews(){if(mnBuilt)return;mnBuilt=true;
+    const P=[];
+    P.push('<div class="pp pp-pj">'+PJ.map(p=>'<figure>'+im(p.cover)+'<figcaption><b>'+p.t+'</b><span>'+p.loc+' · '+p.yr+'</span></figcaption></figure>').join('')+'</div>');
+    {const X=l=>(l-25)/55*600,Y=l=>(57-l)/44*420,C=[['Ankara','Türkiye',32.85,39.93],['Astana','Kazakistan',71.45,51.17],['KAEC','Suudi Arabistan',39.1,22.4]];
+     const pt=c=>[X(c[2]),Y(c[3])],[a,b,c]=C.map(pt),arc=(p,q,k)=>'M'+p+' Q'+((p[0]+q[0])/2)+','+(Math.min(p[1],q[1])-k)+' '+q;
+     let g='';for(let i=1;i<6;i++)g+='<line x1="'+i*100+'" y1="0" x2="'+i*100+'" y2="420"/>';for(let i=1;i<5;i++)g+='<line x1="0" y1="'+i*84+'" x2="600" y2="'+i*84+'"/>';
+     P.push('<div class="pp pp-map"><svg viewBox="0 0 600 420" role="img" aria-label="Harita"><g class="gr">'+g+'</g><path d="'+arc(a,b,70)+'"/><path d="'+arc(a,c,40)+'"/>'+
+       C.map(k=>{const[x,y]=pt(k);return '<g class="ct"><circle cx="'+x+'" cy="'+y+'" r="5"/><circle class="h" cx="'+x+'" cy="'+y+'" r="12"/><text x="'+(x+16)+'" y="'+(y-2)+'">'+k[0]+'</text><text class="s" x="'+(x+16)+'" y="'+(y+14)+'">'+k[1]+'</text></g>'}).join('')+
+       '<text class="km" x="'+((a[0]+b[0])/2)+'" y="'+(Math.min(a[1],b[1])-44)+'">≈ 3.209 km</text><text class="km" x="'+((a[0]+c[0])/2-60)+'" y="'+((a[1]+c[1])/2)+'">≈ 2.032 km</text></svg></div>')}
+    P.push('<div class="pp pp-w">'+W.slice(0,4).map((w,i)=>'<figure>'+im(w[0])+'<figcaption><i>'+String(i+1).padStart(2,'0')+'</i>'+w[1]+'</figcaption></figure>').join('')+'</div>');
+    P.push('<div class="pp pp-al">'+AL.map((a,i)=>'<figure>'+im(a[2])+'<figcaption><i>'+String(i+1).padStart(2,'0')+'</i>'+a[0]+'</figcaption></figure>').join('')+'</div>');
+    P.push('<div class="pp pp-ba"><figure>'+im(BA[0][2])+'<figcaption>'+BA[0][4]+'</figcaption></figure><figure>'+im(BA[0][3])+'<figcaption>'+BA[0][5]+'</figcaption></figure><p>'+BA[0][0]+' · '+BA[0][1]+'</p></div>');
+    P.push('<div class="pp pp-seq">'+SEQ.map((q,i)=>'<figure>'+im(q[0])+'<figcaption><i>'+(i+1)+'</i>'+q[1]+'</figcaption></figure>').join('')+'</div>');
+    const st=[...document.querySelectorAll('#surec .sc')].map(c=>[(c.querySelector('h3')||{}).textContent||'',(c.querySelector('p')||{}).textContent||'']);
+    P.push('<div class="pp pp-st">'+st.map((c,i)=>'<div><i>'+String(i+1).padStart(2,'0')+'</i><b>'+c[0]+'</b><span>'+c[1]+'</span></div>').join('')+'</div>');
+    P.push('<div class="pp pp-wz">'+im('wizard-preview')+'<p><b>Dolap Sihirbazı</b><span>3D dolap tasarımı · kesim listesi · plaka yerleşimi</span></p></div>');
+    const tx=(r,q)=>{const e=r.querySelector(q);return e?e.textContent.trim():''};const ex=[...document.querySelectorAll('#deneyim summary')].map(m=>[tx(m,'.lab'),tx(m,'h3'),tx(m,'.org')]);
+    P.push('<div class="pp pp-ex">'+ex.map(e=>'<div><i>'+e[0]+'</i><b>'+e[1]+'</b><span>'+e[2]+'</span></div>').join('')+'</div>');
+    P.push('<div class="pp pp-ct"><span class="lab">E-posta</span><b>berdanatli1@gmail.com</b><span class="lab">LinkedIn</span><b>linkedin.com/in/berdanatli</b><span class="lab">Instagram</span><b>@berdantl</b><span class="lab">Konum</span><b>Ankara, Türkiye</b></div>');
+    $('mnp').innerHTML=P.join('');mps.splice(0,mps.length,...$('mnp').children);mps[0].classList.add('on')}
+  const mn=$('mn'),mb=$('mb'),mps=[];
   $('mnl').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)mps.forEach((m,j)=>m.classList.toggle('on',j===+a.dataset.i))});
-  const openMenu=()=>{const r=mb.getBoundingClientRect();mn.style.setProperty('--cx',(r.left+r.width/2)+'px');mn.style.setProperty('--cy',(r.top+r.height/2)+'px');mn.classList.add('open');mb.setAttribute('aria-expanded','true');nav.classList.remove('hide');sm=false};
+  const openMenu=()=>{buildPreviews();const r=mb.getBoundingClientRect();mn.style.setProperty('--cx',(r.left+r.width/2)+'px');mn.style.setProperty('--cy',(r.top+r.height/2)+'px');mn.classList.add('open');mb.setAttribute('aria-expanded','true');nav.classList.remove('hide');sm=false};
   closeMenu=()=>{if(!mn.classList.contains('open'))return;mn.classList.remove('open');mb.setAttribute('aria-expanded','false')};
   mb.addEventListener('click',()=>mn.classList.contains('open')?closeMenu():openMenu());
   addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
@@ -1004,6 +1026,34 @@ section h2 em,h2 em{font-style:italic;color:inherit!important;font-weight:400}
 .acc details[open] summary i{background:var(--ink)!important;color:var(--bg)}
 .sc{box-shadow:0 -1px 0 var(--line)!important}
 form button[type=submit],.cp{background:var(--ink)!important;color:var(--bg)!important;border:1px solid var(--ink)!important}
+</style>
+<style id="v9">
+/* menu previews: each item shows its own section */
+.mn .pv{background:#171716}
+.mn .pp{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .7s var(--ez);pointer-events:none;display:grid;gap:8px;padding:8px}
+.mn .pp.on{opacity:1;transform:none}
+.mn .pp figure{position:relative;margin:0;overflow:hidden;min-height:0}
+.mn .pp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;transform:none!important}
+.mn .pp figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,#000a);color:#fff;font:500 13px/1.3 'IBM Plex Sans',sans-serif;display:flex;gap:8px;align-items:baseline}
+.mn .pp figcaption i{font:400 11px 'IBM Plex Mono',monospace;font-style:normal;opacity:.75}
+.mn .pp-pj{grid-template-columns:1fr 1fr}.mn .pp-pj figcaption{flex-direction:column;gap:2px;padding:40px 16px 14px}.mn .pp-pj b{font-size:20px;font-weight:500}.mn .pp-pj span{font-size:12px;opacity:.8}
+.mn .pp-map{place-items:center;padding:24px}.mn .pp-map svg{width:100%;height:100%}
+.mn .pp-map .gr line{stroke:#ecebe614}.mn .pp-map path{fill:none;stroke:#d6b88c;stroke-width:1.5;stroke-dasharray:5 6}
+.mn .pp-map .ct circle{fill:#d6b88c}.mn .pp-map .ct .h{fill:none;stroke:#d6b88c66}
+.mn .pp-map text{fill:#ecebe6;font:500 17px 'IBM Plex Sans',sans-serif}.mn .pp-map text.s{fill:#8f8c85;font:400 11px 'IBM Plex Mono',monospace;text-transform:uppercase}
+.mn .pp-map text.km{fill:#d6b88c;font:400 12px 'IBM Plex Mono',monospace;text-anchor:middle}
+.mn .pp-w{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.mn .pp-al{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+.mn .pp-ba{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}.mn .pp-ba p{grid-column:1/-1;margin:0;padding:4px 4px 2px;color:var(--mute);font:400 12px 'IBM Plex Mono',monospace;text-transform:uppercase}
+.mn .pp-seq{grid-template-columns:repeat(5,1fr)}.mn .pp-seq figcaption{flex-direction:column;gap:4px}
+.mn .pp-st,.mn .pp-ex{grid-template-columns:1fr;align-content:center;gap:0;padding:clamp(18px,3vw,40px)}
+.mn .pp-st div,.mn .pp-ex div{display:grid;grid-template-columns:auto 1fr;column-gap:20px;padding:16px 0;border-top:1px solid #ecebe61f}
+.mn .pp-st i,.mn .pp-ex i{grid-row:span 2;font:400 12px 'IBM Plex Mono',monospace;font-style:normal;color:var(--mute);min-width:3.2em;text-transform:uppercase;padding-top:5px}
+.mn .pp-ex div{grid-template-columns:11em 1fr}
+.mn .pp-st b,.mn .pp-ex b{font:500 clamp(17px,1.6vw,22px)/1.25 'IBM Plex Sans',sans-serif;color:#ecebe6}
+.mn .pp-st span,.mn .pp-ex span{font-size:13px;color:var(--mute);line-height:1.5;margin-top:3px}
+.mn .pp-wz{grid-template-rows:1fr auto}.mn .pp-wz img{position:relative;height:100%;min-height:0}.mn .pp-wz p{margin:0;padding:10px 6px 4px;display:grid;gap:2px}.mn .pp-wz b{font-weight:500;color:#ecebe6}.mn .pp-wz span{font-size:13px;color:var(--mute)}
+.mn .pp-ct{align-content:center;gap:2px;padding:clamp(18px,3vw,40px)}.mn .pp-ct .lab{color:var(--mute);margin-top:16px}.mn .pp-ct b{font:400 clamp(20px,2.2vw,30px)/1.2 'IBM Plex Sans',sans-serif;color:#ecebe6;letter-spacing:-.02em;overflow-wrap:anywhere}
 </style>
 <style id="v8">
 /* v8 — kâğıt zemin: fotoğraf dışındaki her şey açık renk; fotoğraflı alanlar koyu "ada" olarak kalıyor */

@@ -315,6 +315,8 @@ window.I18N_ROWS=[
 ["Kapak kanadı","Door leaf","Створка двери"],
 ["Ölçek","Scale","Масштаб"],
 ["Araç","Tool","Инструмент"],
+["Konum","Location","Местоположение"],["Ankara, Türkiye","Ankara, Türkiye","Анкара, Турция"],
+["3D dolap tasarımı","3D cabinet design","3D-проект шкафа"],["kesim listesi","cut list","карта раскроя"],["plaka yerleşimi","sheet layout","раскладка листов"],
 ["Askı","Rail","Штанга"],["Askı borusu","Hanging rail","Штанга"],["Donanım","Hardware","Фурнитура"],
 ["Gizli menteşe 35 mm (110°)","Concealed hinge 35 mm (110°)","Скрытая петля 35 мм (110°)"],["Tam açılım çekmece rayı","Full-extension drawer runner","Направляющие полного выдвижения"],
 ["Çubuk kulp","Bar handle","Ручка-скоба"],["Düğme kulp","Knob","Ручка-кнопка"],["Gola profil","Gola profile","Профиль Gola"],
