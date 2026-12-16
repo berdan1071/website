@@ -385,7 +385,7 @@ ru:{title:"Berdan Atlı — Портфолио",cv:"Berdan-Atli-CV-RU.pdf"}};
   const walk=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;doEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3)doText(n);else doEl(n)}};
   new MutationObserver(ms=>{if(busy)return;for(const m of ms){if(m.type==='characterData'){if(m.target.nodeValue===lastT.get(m.target))continue;orig.delete(m.target);doText(m.target)}else if(m.type==='attributes'){if((lastA.get(m.target)||{})[m.attributeName]===m.target.getAttribute(m.attributeName))continue;const o=origA.get(m.target);if(o)delete o[m.attributeName];doEl(m.target)}else m.addedNodes.forEach(walk)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
   const setLang=l=>{L=l;document.documentElement.lang=l;const M=window.I18N_META[l];document.title=M.title;
-    const live=/github\.io$/.test(location.hostname),base=live?'':'https://berdan1071.github.io/website/';
+    const live=/github\.io$/.test(location.hostname),base=live?'':'https://berdanatli.github.io/';
     document.querySelectorAll('a[href*="Berdan-Atli-CV"]').forEach(a=>{a.setAttribute('href',base+M.cv);if(!live){a.removeAttribute('download');a.target='_blank';a.rel='noopener'}});
     walk(document.body);window.__rebuildStm&&window.__rebuildStm(window.I18N_STM[l],window.I18N_HL[l]);
     document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
