@@ -84,7 +84,7 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 <div class="prog" id="prog"></div>
 <nav class="nav" id="nav" aria-label="Ana menü">
   <a class="logo" href="#top"><i>BA</i>Berdan Atlı</a>
-  <a class="l" href="#projeler">Projeler</a><a class="l" href="#isler">İşler</a><a class="l" href="#alanlar">Uzmanlık</a><a class="l" href="#saha">Sahadan</a><a class="l" href="#surec">Süreç</a>
+  <a class="l" href="#hizmet">Hizmetler</a><a class="l" href="#projeler">Projeler</a><a class="l" href="#isler">İşler</a><a class="l" href="#alanlar">Uzmanlık</a><a class="l" href="#saha">Sahadan</a><a class="l" href="#surec">Süreç</a>
   <a class="l" href="Berdan-Atli-CV.pdf" download>CV ↓</a><a class="cta" href="#iletisim">İletişim</a>
   <div class="lng" role="group" aria-label="Dil"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div>
   <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mn"><span>Menü</span><i></i></button>
@@ -246,6 +246,7 @@ html{scroll-padding-top:90px}:focus-visible{outline:3px solid var(--acc);outline
 .pjn b{font:500 clamp(34px,5vw,72px)/1 'IBM Plex Sans',sans-serif;font-stretch:100%}
 @media(max-width:760px){.pjk{grid-template-columns:1fr 1fr}.pjd{grid-template-columns:1fr}}
 </style>
+<section class="band" id="hizmet"><div class="wrap"><div class="svh"><span class="lab rv">Ne yapıyorum</span><h2 class="rv">Mobilya ve iç mekân işlerinizi çizimden teslime yürütürüm.</h2><p class="rv">Proje bazlı olarak ya da ekibinizde kadrolu olarak; iki şekilde de çalışıyorum.</p></div><ol class="svl"><li class="sv2 rv"><span class="no">01</span><div class="sv2h"><h3>Proje ve saha koordinasyonu</h3><p>Otel, AVM ve mağaza fit-out işlerinde ekibi, iş programını ve teslimi tek elden yönetirim.</p></div><ul class="dl"><li>İş programı</li><li>Günlük saha raporu</li><li>Punch list takibi</li><li>Teslim tutanağı</li></ul><div class="sv2a"><button type="button" class="pf" data-go="pj:0"><span class="lab">Örnek</span><span>Han Çadırı · altı bölge, çok uluslu ekip</span><span aria-hidden="true"> →</span></button><button type="button" class="btn btn2 ask" data-sv="Proje ve saha koordinasyonu">Bu iş için yaz</button></div></li><li class="sv2 rv"><span class="no">02</span><div class="sv2h"><h3>İmalat çizimi ve kesim listesi</h3><p>Atölyeler ve iç mimarlar için üretime hazır çizim ve parça listesi hazırlarım.</p></div><ul class="dl"><li>SketchUp / AutoCAD imalat çizimi</li><li>Ebatlama ve CNC kesim listesi</li><li>Bant ve donanım listesi</li></ul><div class="sv2a"><button type="button" class="pf" data-go="#arac"><span class="lab">Örnek</span><span>Dolap Sihirbazı · kendi geliştirdiğim araç</span><span aria-hidden="true"> →</span></button><button type="button" class="btn btn2 ask" data-sv="İmalat çizimi ve kesim listesi">Bu iş için yaz</button></div></li><li class="sv2 rv"><span class="no">03</span><div class="sv2h"><h3>Metraj, maliyet ve teklif</h3><p>Çizimden metraj çıkarır, malzeme ve işçilik maliyetini teklife dönüştürürüm.</p></div><ul class="dl"><li>Metraj ve keşif</li><li>Satın alma listesi</li><li>Kur takipli bütçe tablosu</li></ul><div class="sv2a"><button type="button" class="pf" data-go="#surec"><span class="lab">Örnek</span><span>Süreç · planlama ve tedarik</span><span aria-hidden="true"> →</span></button><button type="button" class="btn btn2 ask" data-sv="Metraj, maliyet ve teklif">Bu iş için yaz</button></div></li><li class="sv2 rv"><span class="no">04</span><div class="sv2h"><h3>Yurt dışı saha temsilciliği</h3><p>Kazakistan, Orta Asya ve Körfez’de iş yapan firmalar adına sahada bulunurum. Türkçe, Rusça, İngilizce.</p></div><ul class="dl"><li>Yerel ekip ve tedarik koordinasyonu</li><li>Haftalık durum raporu</li><li>Müşteri ve yönetimle yazışma</li></ul><div class="sv2a"><button type="button" class="pf" data-go="#rota"><span class="lab">Örnek</span><span>Astana ve KAEC · iki ülkede saha</span><span aria-hidden="true"> →</span></button><button type="button" class="btn btn2 ask" data-sv="Yurt dışı saha temsilciliği">Bu iş için yaz</button></div></li></ol><div class="svc rv"><a class="btn" href="#iletisim">Proje için yazın →</a><a class="btn btn2" href="Berdan-Atli-CV.pdf" download>CV indir ↓</a></div></div></section>
 <section class="band" id="projeler"><div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2 class="ln rv"><span>Projeler</span></h2><span class="lab rv">Bir projeye tıkla, detay sayfasını aç</span></div>
   <div class="pg2" id="pg2"></div>
@@ -886,14 +887,21 @@ footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;c
   const scs=[...document.querySelectorAll('.sc')];
   hooks.push((y,H)=>{if(innerWidth<820||reduce)return;scs.forEach((c,i)=>{const nx=scs[i+1];if(!nx)return;const d=Math.max(0,Math.min(1,1-(nx.getBoundingClientRect().top-c.getBoundingClientRect().top)/(H*.75)));c.style.transform='scale('+(1-d*.07)+')';c.style.filter='brightness('+(1-d*.45)+')'})});
 
+  /* hizmetler: örnek bağlantıları ve hazır mesaj */
+  document.getElementById('hizmet').addEventListener('click',e=>{const pf=e.target.closest('.pf'),ask=e.target.closest('.ask');
+    if(pf){const g=pf.dataset.go;if(g.startsWith('pj:'))window.__openPj&&window.__openPj(+g.slice(3));else{const a=document.createElement('a');a.href=g;document.body.appendChild(a);a.click();a.remove()}}
+    if(ask){const t=ask.closest('.sv2').querySelector('h3').textContent,lang=document.documentElement.lang,ms=document.getElementById('ms');
+      ms.value=lang==='en'?'Hello Berdan, I would like to talk about: '+t+'.\n\nProject / location: \nTimeline: ':lang==='ru'?'Здравствуйте, Бердан! Хочу обсудить: '+t+'.\n\nПроект / город: \nСроки: ':'Merhaba Berdan, şu iş için görüşmek istiyorum: '+t+'.\n\nProje / şehir: \nTakvim: ';
+      goTo('#iletisim');setTimeout(()=>ms.focus({preventScroll:true}),900)}});
   /* full-screen menu */
-  const MN=[['Projeler','#projeler'],['Harita','#rota'],['İşler','#isler'],['Uzmanlık','#alanlar'],['Önce ve sonra','#oncesonra'],['Sahadan','#saha'],['Süreç','#surec'],['Dolap Sihirbazı','#arac'],['Deneyim','#deneyim'],['İletişim','#iletisim']];
+  const MN=[['Hizmetler','#hizmet'],['Projeler','#projeler'],['Harita','#rota'],['İşler','#isler'],['Uzmanlık','#alanlar'],['Önce ve sonra','#oncesonra'],['Sahadan','#saha'],['Süreç','#surec'],['Dolap Sihirbazı','#arac'],['Deneyim','#deneyim'],['İletişim','#iletisim']];
   $('mnl').innerHTML=MN.map((m,i)=>'<li><a href="'+m[1]+'" style="--i:'+i+'" data-i="'+i+'"><small>'+String(i+1).padStart(2,'0')+'</small>'+m[0]+'</a></li>').join('');
   /* each menu item previews its own section, built from the same data the section uses */
   let mnBuilt=false;
   const im=(f,c)=>'<img src="img/'+f+'.jpg" alt="" loading="lazy"'+(c?' class="'+c+'"':'')+'>';
   function buildPreviews(){if(mnBuilt)return;mnBuilt=true;
     const P=[];
+    P.push('<div class="pp pp-st">'+[...document.querySelectorAll('#hizmet .sv2')].map((r,i)=>'<div><i>'+String(i+1).padStart(2,'0')+'</i><b>'+r.querySelector('h3').textContent+'</b><span>'+r.querySelector('.sv2h p').textContent+'</span></div>').join('')+'</div>');
     P.push('<div class="pp pp-pj">'+PJ.map(p=>'<figure>'+im(p.cover)+'<figcaption><b>'+p.t+'</b><span>'+p.loc+' · '+p.yr+'</span></figcaption></figure>').join('')+'</div>');
     {const X=l=>(l-25)/55*600,Y=l=>(57-l)/44*420,C=[['Ankara','Türkiye',32.85,39.93],['Astana','Kazakistan',71.45,51.17],['KAEC','Suudi Arabistan',39.1,22.4]];
      const pt=c=>[X(c[2]),Y(c[3])],[a,b,c]=C.map(pt),arc=(p,q,k)=>'M'+p+' Q'+((p[0]+q[0])/2)+','+(Math.min(p[1],q[1])-k)+' '+q;
@@ -1028,6 +1036,26 @@ section h2 em,h2 em{font-style:italic;color:inherit!important;font-weight:400}
 form button[type=submit],.cp{background:var(--ink)!important;color:var(--bg)!important;border:1px solid var(--ink)!important}
 </style>
 <style id="v9">
+/* hizmetler */
+#hizmet .svh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 48px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+#hizmet .svh .lab{grid-column:1/-1}
+#hizmet .svh h2{margin:0}#hizmet .svh p{margin:0;color:var(--mute);font-size:18px;max-width:44ch}
+.svl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.sv2{display:grid;grid-template-columns:56px minmax(0,1.3fr) minmax(0,1fr) minmax(220px,.9fr);gap:12px 32px;padding:clamp(22px,2.6vw,34px) 0;border-bottom:1px solid var(--line);align-items:start}
+.sv2 .no{font:400 12px 'IBM Plex Mono',monospace;color:var(--mute);padding-top:8px}
+.sv2 h3{margin:0 0 8px;font-size:clamp(22px,2vw,30px)}
+.sv2 p{margin:0;color:var(--mute);max-width:46ch}
+.sv2 .dl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sv2 .dl li{font-size:14.5px;padding-left:18px;position:relative}
+.sv2 .dl li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1px;background:var(--ink)}
+.sv2a{display:grid;gap:12px;justify-items:start}
+.sv2 .pf{background:none;border:0;padding:0;color:var(--ink);font:500 14px/1.4 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer;display:block}.sv2 .pf .lab{display:block;margin-bottom:3px}
+.sv2 .pf:hover{color:var(--acc)}
+.sv2 .ask{min-height:40px;padding:0 16px;font-size:14px}
+.svc{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,3vw,44px)}
+@media(max-width:1000px){.sv2{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}.sv2a{grid-column:2/-1;grid-auto-flow:column;align-items:center;justify-content:start}}
+@media(max-width:700px){#hizmet .svh{grid-template-columns:1fr}.sv2{grid-template-columns:1fr}.sv2 .no{padding:0}.sv2a{grid-column:auto;grid-auto-flow:row}}
+
 /* menu previews: each item shows its own section */
 .mn .pv{background:#171716}
 .mn .pp{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .7s var(--ez);pointer-events:none;display:grid;gap:8px;padding:8px}
@@ -1075,6 +1103,9 @@ body{background:var(--bg);color:var(--ink)}
 .bat button.on small{color:#b9b6ae}
 .wz{border-color:#1c1a1733}
 footer{border-top:1px solid var(--line)}
+.btn2{border:1px solid var(--ink)!important;color:var(--ink)!important}
+.btn2:hover{background:var(--ink)!important;color:var(--bg)!important}
+.hero .btn2{border-color:#ffffff88!important;color:#fff!important}
 .logo i{color:inherit!important}
 .zt{color:var(--ink)!important}
 .acc details[open] summary i{transform:none!important}
